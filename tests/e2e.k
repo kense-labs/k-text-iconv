@@ -21,5 +21,6 @@ fn main() {
             var raw = str(""); assert(text_iconv::transcode(txt, "GB2312", true, raw, where) == -1 && raw[..] == pair[..]); count += 1;
         }
     } }
+    var u4 = str(""); var o4: i64[>..] = []; assert(text_iconv::transcode("😀", "ISO-8859-1", true, u4, o4) != -1);
     assert(count == 7445); print("E2E OK");
 }
