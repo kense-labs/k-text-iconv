@@ -13,6 +13,12 @@ fn main() {
     assert(text_iconv::iconv_diagnostic(text_iconv::transcode("x", "unknown", true, bytes, ids)) == "unknown encoding");
     var latin = str(""); var offsets: i64[>..] = [];
     assert(text_iconv::transcode("café", "ISO-8859-1", true, latin, offsets) == -1 && latin[..] == "caf\xe9");
+
+    assert(text_iconv::is_supported("GB2312") && text_iconv::is_supported("ISO-8859-1") && !text_iconv::is_supported("UTF-32"));
+    var e2 = str(""); assert(text_iconv::encode_charset(src, "GB2312", e2) == -1 && e2[..] == encoded);
+    var d2 = str(""); assert(text_iconv::decode_charset(encoded, "GB2312", d2) == -1 && d2[..] == src);
+    assert(text_iconv::can_encode(src, "GB2312") && !text_iconv::can_encode("😀", "GB2312") && text_iconv::can_encode("café", "ISO-8859-1"));
+
     var count = 0;
     for i in 87 { for j in 94 {
         var pair: u8[2] = [(161 + i) as u8, (161 + j) as u8];

@@ -21,7 +21,7 @@ GB2312 与 ISO-8859-1 分别双向转换 UTF-8，记录每个输入标量的原�
 通过最新版 K 语言包管理器（`k >= 0.8.5`）按 SemVer 语义化版本范围安装：
 
 ```sh
-k add kense-labs/k-text-iconv --version "^0.2.2"
+k add kense-labs/k-text-iconv --version "^0.3.0"
 k lock
 k audit
 ```

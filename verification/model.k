@@ -14,4 +14,5 @@ fn main() {
         if want { let answer = str("!", head, expected[first], expected[next]); ok = out[..] == answer[..] && ids.len == prefix + 2 && ids[prefix] == prefix && ids[prefix + 1] == prefix + codes[first].len; }
         law(k, want, rc == -1, ok); k += 1;
     } } }
+    law(k, true, text_iconv::is_supported("GB2312"), !text_iconv::is_supported("UTF-32") && text_iconv::can_encode("K中文", "GB2312"));
 }

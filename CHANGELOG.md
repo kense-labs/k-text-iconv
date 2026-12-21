@@ -2,6 +2,12 @@
 
 All notable changes to `k-text-iconv` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `is_supported`, `encode_charset`, `decode_charset`, and `can_encode` to the public API.
+- Optimized `transcode` to write directly into output buffers and roll back on error without temporary allocations.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

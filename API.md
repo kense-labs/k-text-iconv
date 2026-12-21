@@ -3,8 +3,12 @@
 建议导入名为 `text_iconv`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-transcode(input, options) -> Result
-iconv_diagnostic(error) -> Diagnostic
+transcode(src, charset, encode, out, origins) -> i64
+encode_charset(src, charset, out) -> i64
+decode_charset(src, charset, out) -> i64
+can_encode(src, charset) -> bool
+is_supported(charset) -> bool
+iconv_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
